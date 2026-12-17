@@ -22,3 +22,6 @@ obj/
 .DS_Store
 Thumbs.db
 *.log
+
+# Notatki do nauki
+nauka.md
