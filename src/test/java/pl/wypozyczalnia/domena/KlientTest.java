@@ -2,6 +2,7 @@ package pl.wypozyczalnia.domena;
 
 import org.junit.jupiter.api.Test;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -32,5 +33,24 @@ class KlientTest {
         assertThatThrownBy(() -> klient.wypozycz(sprzet("S4")))
                 .isInstanceOf(BladDomenowy.class)
                 .hasMessageContaining("limit");
+    }
+
+    @Test
+    void zwrot_zwalnia_sprzet_i_liczy_zakonczone_wypozyczenie() {
+        Klient klient = new Klient("K1", "Anna");
+        Sprzet s1 = sprzet("S1");
+        klient.wypozycz(s1);
+
+        klient.zwroc(s1);
+
+        assertThat(s1.czyDostepny()).isTrue();
+        assertThat(klient.zakonczoneWypozyczenia()).isEqualTo(1);
+    }
+
+    @Test
+    void nie_mozna_zwrocic_sprzetu_ktorego_klient_nie_wypozyczyl() {
+        Klient klient = new Klient("K1", "Anna");
+
+        assertThatThrownBy(() -> klient.zwroc(sprzet("S1"))).isInstanceOf(BladDomenowy.class);
     }
 }

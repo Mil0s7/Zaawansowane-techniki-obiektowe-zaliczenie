@@ -10,6 +10,7 @@ public class Klient extends Encja {
 
     private final String imie;
     private final List<Sprzet> wypozyczoneSprzety = new ArrayList<>();
+    private int zakonczoneWypozyczenia;
 
     public Klient(String id, String imie) {
         super(id);
@@ -26,5 +27,17 @@ public class Klient extends Encja {
         }
         sprzet.oznaczJakoWypozyczony();
         wypozyczoneSprzety.add(sprzet);
+    }
+
+    public void zwroc(Sprzet sprzet) {
+        if (!wypozyczoneSprzety.remove(sprzet)) {
+            throw new BladDomenowy("Klient nie wypożyczył sprzętu '" + sprzet.nazwa() + "'");
+        }
+        sprzet.oznaczJakoZwrocony();
+        zakonczoneWypozyczenia++;
+    }
+
+    public int zakonczoneWypozyczenia() {
+        return zakonczoneWypozyczenia;
     }
 }
