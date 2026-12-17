@@ -1,9 +1,15 @@
 package pl.wypozyczalnia.domena;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /** Encja i korzeń agregatu: klient wypożyczalni. */
 public class Klient extends Encja {
 
+    private static final int LIMIT_WYPOZYCZEN = 3;
+
     private final String imie;
+    private final List<Sprzet> wypozyczoneSprzety = new ArrayList<>();
 
     public Klient(String id, String imie) {
         super(id);
@@ -15,6 +21,10 @@ public class Klient extends Encja {
     }
 
     public void wypozycz(Sprzet sprzet) {
-        // celowo pusta metoda: implementacja po czerwonym teście (TDD)
+        if (wypozyczoneSprzety.size() >= LIMIT_WYPOZYCZEN) {
+            throw new BladDomenowy("Przekroczono limit " + LIMIT_WYPOZYCZEN + " wypożyczeń jednocześnie");
+        }
+        sprzet.oznaczJakoWypozyczony();
+        wypozyczoneSprzety.add(sprzet);
     }
 }
