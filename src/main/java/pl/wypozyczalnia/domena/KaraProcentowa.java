@@ -11,6 +11,6 @@ public class KaraProcentowa implements PolitykaKar {
 
     @Override
     public Pieniadze oblicz(Pieniadze stawkaDzienna, long dniSpoznienia) {
-        return Pieniadze.ZERO; // celowo niedokończone: czerwony test
+        return stawkaDzienna.pomniejszOProcent(100 - procent).razy((int) dniSpoznienia);
     }
 }
