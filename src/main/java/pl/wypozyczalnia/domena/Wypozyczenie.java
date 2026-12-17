@@ -1,6 +1,7 @@
 package pl.wypozyczalnia.domena;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 /** Jedno wypożyczenie sprzętu z terminem zwrotu. Wie, ile dni po terminie oddano sprzęt. */
 public class Wypozyczenie {
@@ -18,6 +19,7 @@ public class Wypozyczenie {
     }
 
     public Pieniadze obliczKare(LocalDate dataZwrotu, PolitykaKar polityka) {
-        return Pieniadze.ZERO; // celowo niedokończone: czerwony test
+        long dniSpoznienia = Math.max(0, ChronoUnit.DAYS.between(terminZwrotu, dataZwrotu));
+        return polityka.oblicz(sprzet.stawkaDzienna(), dniSpoznienia);
     }
 }
