@@ -13,6 +13,9 @@ public class RabatDlaStalegoKlienta implements PolitykaRabatu {
 
     @Override
     public Pieniadze zastosuj(Pieniadze cena, Klient klient) {
-        return cena; // celowo niedokończone: czerwony test
+        if (klient.zakonczoneWypozyczenia() >= prog) {
+            return cena.pomniejszOProcent(procent);
+        }
+        return cena;
     }
 }
