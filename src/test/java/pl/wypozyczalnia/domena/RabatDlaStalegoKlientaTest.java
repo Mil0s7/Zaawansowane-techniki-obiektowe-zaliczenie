@@ -1,0 +1,30 @@
+package pl.wypozyczalnia.domena;
+
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+class RabatDlaStalegoKlientaTest {
+
+    private final PolitykaRabatu rabat = new RabatDlaStalegoKlienta(10, 5);
+
+    private Klient klientZ(int zakonczone) {
+        Klient klient = new Klient("K1", "Anna");
+        for (int i = 0; i < zakonczone; i++) {
+            Sprzet sprzet = new Sprzet("S" + i, "Sprzęt", Pieniadze.zl("10"));
+            klient.wypozycz(sprzet);
+            klient.zwroc(sprzet);
+        }
+        return klient;
+    }
+
+    @Test
+    void staly_klient_dostaje_10_procent_rabatu() {
+        assertThat(rabat.zastosuj(Pieniadze.zl("100"), klientZ(5))).isEqualTo(Pieniadze.zl("90"));
+    }
+
+    @Test
+    void nowy_klient_nie_dostaje_rabatu() {
+        assertThat(rabat.zastosuj(Pieniadze.zl("100"), klientZ(4))).isEqualTo(Pieniadze.zl("100"));
+    }
+}
