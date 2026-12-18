@@ -46,7 +46,7 @@ public class WypozyczalniaSerwis {
 
     /** Lista aktywnych wypożyczeń klienta. */
     public List<Wypozyczenie> wypozyczeniaKlienta(String klientId) {
-        return List.of(); // celowo niedokończone: czerwony test
+        return znajdzKlienta(klientId).aktywneWypozyczenia();
     }
 
     private Klient znajdzKlienta(String id) {
