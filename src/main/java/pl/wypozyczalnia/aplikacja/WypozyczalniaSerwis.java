@@ -5,6 +5,8 @@ import pl.wypozyczalnia.domena.Klient;
 import pl.wypozyczalnia.domena.Repozytorium;
 import pl.wypozyczalnia.domena.Sprzet;
 
+import java.time.LocalDate;
+
 /** Warstwa aplikacji: przypadki użycia. Sama nie ma reguł biznesowych, tylko łączy obiekty domeny. */
 public class WypozyczalniaSerwis {
 
@@ -16,10 +18,10 @@ public class WypozyczalniaSerwis {
         this.sprzety = sprzety;
     }
 
-    public void wypozycz(String klientId, String sprzetId) {
+    public void wypozycz(String klientId, String sprzetId, LocalDate terminZwrotu) {
         Klient klient = znajdzKlienta(klientId);
         Sprzet sprzet = znajdzSprzet(sprzetId);
-        klient.wypozycz(sprzet);
+        klient.wypozycz(sprzet, terminZwrotu);
     }
 
     private Klient znajdzKlienta(String id) {

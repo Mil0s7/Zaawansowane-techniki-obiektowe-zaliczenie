@@ -1,5 +1,6 @@
 package pl.wypozyczalnia.domena;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,7 +10,7 @@ public class Klient extends Encja {
     private static final int LIMIT_WYPOZYCZEN = 3;
 
     private final String imie;
-    private final List<Sprzet> wypozyczoneSprzety = new ArrayList<>();
+    private final List<Wypozyczenie> wypozyczenia = new ArrayList<>();
     private int zakonczoneWypozyczenia;
 
     public Klient(String id, String imie) {
@@ -21,20 +22,24 @@ public class Klient extends Encja {
         return imie;
     }
 
-    public void wypozycz(Sprzet sprzet) {
-        if (wypozyczoneSprzety.size() >= LIMIT_WYPOZYCZEN) {
+    public void wypozycz(Sprzet sprzet, LocalDate terminZwrotu) {
+        if (wypozyczenia.size() >= LIMIT_WYPOZYCZEN) {
             throw new BladDomenowy("Przekroczono limit " + LIMIT_WYPOZYCZEN + " wypożyczeń jednocześnie");
         }
         sprzet.oznaczJakoWypozyczony();
-        wypozyczoneSprzety.add(sprzet);
+        wypozyczenia.add(new Wypozyczenie(sprzet, terminZwrotu));
     }
 
-    public void zwroc(Sprzet sprzet) {
-        if (!wypozyczoneSprzety.remove(sprzet)) {
-            throw new BladDomenowy("Klient nie wypożyczył sprzętu '" + sprzet.nazwa() + "'");
-        }
+    /** Zwraca sprzęt i podaje karę za ewentualne spóźnienie (zero, gdy zwrot w terminie). */
+    public Pieniadze zwroc(Sprzet sprzet, LocalDate dataZwrotu, PolitykaKar politykaKar) {
+        Wypozyczenie wypozyczenie = wypozyczenia.stream()
+                .filter(w -> w.sprzet().equals(sprzet))
+                .findFirst()
+                .orElseThrow(() -> new BladDomenowy("Klient nie wypożyczył sprzętu '" + sprzet.nazwa() + "'"));
+        wypozyczenia.remove(wypozyczenie);
         sprzet.oznaczJakoZwrocony();
         zakonczoneWypozyczenia++;
+        return wypozyczenie.obliczKare(dataZwrotu, politykaKar);
     }
 
     public int zakonczoneWypozyczenia() {
