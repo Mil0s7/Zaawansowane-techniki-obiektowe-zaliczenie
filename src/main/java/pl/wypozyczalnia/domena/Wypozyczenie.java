@@ -23,7 +23,8 @@ public class Wypozyczenie {
 
     /** Cena wynajmu: stawka dzienna razy liczba dni od wypożyczenia do terminu zwrotu (minimum 1 dzień). */
     public Pieniadze cenaWynajmu() {
-        return Pieniadze.ZERO; // celowo niedokończone: czerwony test
+        long dni = Math.max(1, ChronoUnit.DAYS.between(dataWypozyczenia, terminZwrotu));
+        return sprzet.stawkaDzienna().razy((int) dni);
     }
 
     public Sprzet sprzet() {
