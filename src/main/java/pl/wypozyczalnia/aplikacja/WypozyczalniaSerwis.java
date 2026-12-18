@@ -5,6 +5,7 @@ import pl.wypozyczalnia.domena.Klient;
 import pl.wypozyczalnia.domena.Pieniadze;
 import pl.wypozyczalnia.domena.PolitykaKar;
 import pl.wypozyczalnia.domena.PolitykaRabatu;
+import pl.wypozyczalnia.domena.Wypozyczenie;
 import pl.wypozyczalnia.domena.Repozytorium;
 import pl.wypozyczalnia.domena.Sprzet;
 
@@ -34,7 +35,12 @@ public class WypozyczalniaSerwis {
 
     /** Zwraca sprzęt i podaje kwotę do zapłaty: cena wynajmu z rabatem plus kara (kary rabat nie obejmuje). */
     public Pieniadze zwroc(String klientId, String sprzetId, LocalDate dataZwrotu) {
-        return Pieniadze.ZERO; // celowo niedokończone: czerwony test
+        Klient klient = znajdzKlienta(klientId);
+        Sprzet sprzet = znajdzSprzet(sprzetId);
+        Wypozyczenie wypozyczenie = klient.zwroc(sprzet);
+        Pieniadze cenaPoRabacie = politykaRabatu.zastosuj(wypozyczenie.cenaWynajmu(), klient);
+        Pieniadze kara = wypozyczenie.obliczKare(dataZwrotu, politykaKar);
+        return cenaPoRabacie.dodaj(kara);
     }
 
     private Klient znajdzKlienta(String id) {
