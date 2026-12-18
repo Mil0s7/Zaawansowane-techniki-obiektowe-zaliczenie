@@ -1,5 +1,6 @@
 package pl.wypozyczalnia.aplikacja;
 
+import pl.wypozyczalnia.domena.BladDomenowy;
 import pl.wypozyczalnia.domena.Klient;
 import pl.wypozyczalnia.domena.Repozytorium;
 import pl.wypozyczalnia.domena.Sprzet;
@@ -16,6 +17,18 @@ public class WypozyczalniaSerwis {
     }
 
     public void wypozycz(String klientId, String sprzetId) {
-        // celowo niedokończone: czerwony test
+        Klient klient = znajdzKlienta(klientId);
+        Sprzet sprzet = znajdzSprzet(sprzetId);
+        klient.wypozycz(sprzet);
+    }
+
+    private Klient znajdzKlienta(String id) {
+        return klienci.znajdzPoId(id)
+                .orElseThrow(() -> new BladDomenowy("Nie znaleziono klienta o id: " + id));
+    }
+
+    private Sprzet znajdzSprzet(String id) {
+        return sprzety.znajdzPoId(id)
+                .orElseThrow(() -> new BladDomenowy("Nie znaleziono sprzętu o id: " + id));
     }
 }
