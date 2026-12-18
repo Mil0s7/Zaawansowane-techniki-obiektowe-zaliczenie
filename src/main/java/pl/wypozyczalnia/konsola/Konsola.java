@@ -1,18 +1,25 @@
 package pl.wypozyczalnia.konsola;
 
+import pl.wypozyczalnia.aplikacja.WypozyczalniaSerwis;
+import pl.wypozyczalnia.domena.BladDomenowy;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintStream;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 /** Interfejs użytkownika: menu w konsoli. Czyta z podanego wejścia i pisze na podane wyjście, więc da się go testować. */
 public class Konsola {
 
     private final BufferedReader wejscie;
     private final PrintStream wyjscie;
+    private final WypozyczalniaSerwis serwis;
 
-    public Konsola(BufferedReader wejscie, PrintStream wyjscie) {
+    public Konsola(BufferedReader wejscie, PrintStream wyjscie, WypozyczalniaSerwis serwis) {
         this.wejscie = wejscie;
         this.wyjscie = wyjscie;
+        this.serwis = serwis;
     }
 
     public void uruchom() {
@@ -23,13 +30,48 @@ public class Konsola {
                 wyjscie.println("Do widzenia!");
                 return;
             }
+            if (wybor.equals("1")) {
+                wypozycz();
+                continue;
+            }
             wyjscie.println("Nieznana opcja: '" + wybor + "'. Wybierz numer z menu.");
         }
+    }
+
+    private void wypozycz() {
+        try {
+            String klientId = zapytaj("Id klienta: ");
+            String sprzetId = zapytaj("Id sprzętu: ");
+            LocalDate od = zapytajODate("Data wypożyczenia (RRRR-MM-DD): ");
+            LocalDate doDnia = zapytajODate("Termin zwrotu (RRRR-MM-DD): ");
+            serwis.wypozycz(klientId, sprzetId, od, doDnia);
+            wyjscie.println("Wypożyczono sprzęt " + sprzetId + " klientowi " + klientId + ".");
+        } catch (BladDomenowy | DateTimeParseException | IllegalArgumentException e) {
+            wyjscie.println("Błąd: " + komunikat(e));
+        }
+    }
+
+    private String komunikat(Exception e) {
+        return e instanceof DateTimeParseException ? "niepoprawna data, użyj formatu RRRR-MM-DD" : e.getMessage();
+    }
+
+    private String zapytaj(String pytanie) {
+        wyjscie.print(pytanie);
+        String odpowiedz = czytajLinie();
+        if (odpowiedz == null || odpowiedz.isBlank()) {
+            throw new IllegalArgumentException("wartość nie może być pusta");
+        }
+        return odpowiedz;
+    }
+
+    private LocalDate zapytajODate(String pytanie) {
+        return LocalDate.parse(zapytaj(pytanie));
     }
 
     private void wyswietlMenu() {
         wyjscie.println();
         wyjscie.println("=== Wypożyczalnia sprzętu ===");
+        wyjscie.println("1. Wypożycz sprzęt");
         wyjscie.println("0. Wyjście");
         wyjscie.print("Wybierz opcję: ");
     }
