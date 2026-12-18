@@ -22,12 +22,12 @@ public class Klient extends Encja {
         return imie;
     }
 
-    public void wypozycz(Sprzet sprzet, LocalDate terminZwrotu) {
+    public void wypozycz(Sprzet sprzet, LocalDate dataWypozyczenia, LocalDate terminZwrotu) {
         if (wypozyczenia.size() >= LIMIT_WYPOZYCZEN) {
             throw new BladDomenowy("Przekroczono limit " + LIMIT_WYPOZYCZEN + " wypożyczeń jednocześnie");
         }
         sprzet.oznaczJakoWypozyczony();
-        wypozyczenia.add(new Wypozyczenie(sprzet, terminZwrotu));
+        wypozyczenia.add(new Wypozyczenie(sprzet, dataWypozyczenia, terminZwrotu));
     }
 
     /** Zwraca sprzęt i podaje karę za ewentualne spóźnienie (zero, gdy zwrot w terminie). */

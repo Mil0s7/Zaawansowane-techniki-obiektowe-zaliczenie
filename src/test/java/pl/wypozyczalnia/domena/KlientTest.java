@@ -10,6 +10,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class KlientTest {
 
+    private static final LocalDate START = LocalDate.of(2026, 12, 7);
     private static final LocalDate TERMIN = LocalDate.of(2026, 12, 10);
     private static final PolitykaKar KARA = new KaraProcentowa(50);
 
@@ -22,20 +23,20 @@ class KlientTest {
         Klient klient = new Klient("K1", "Anna");
 
         assertThatCode(() -> {
-            klient.wypozycz(sprzet("S1"), TERMIN);
-            klient.wypozycz(sprzet("S2"), TERMIN);
-            klient.wypozycz(sprzet("S3"), TERMIN);
+            klient.wypozycz(sprzet("S1"), START, TERMIN);
+            klient.wypozycz(sprzet("S2"), START, TERMIN);
+            klient.wypozycz(sprzet("S3"), START, TERMIN);
         }).doesNotThrowAnyException();
     }
 
     @Test
     void klientNieMozeWypozyczycCzwartegoSprzetu() {
         Klient klient = new Klient("K1", "Anna");
-        klient.wypozycz(sprzet("S1"), TERMIN);
-        klient.wypozycz(sprzet("S2"), TERMIN);
-        klient.wypozycz(sprzet("S3"), TERMIN);
+        klient.wypozycz(sprzet("S1"), START, TERMIN);
+        klient.wypozycz(sprzet("S2"), START, TERMIN);
+        klient.wypozycz(sprzet("S3"), START, TERMIN);
 
-        assertThatThrownBy(() -> klient.wypozycz(sprzet("S4"), TERMIN))
+        assertThatThrownBy(() -> klient.wypozycz(sprzet("S4"), START, TERMIN))
                 .isInstanceOf(BladDomenowy.class)
                 .hasMessageContaining("limit");
     }
@@ -44,7 +45,7 @@ class KlientTest {
     void zwrot_zwalnia_sprzet_i_liczy_zakonczone_wypozyczenie() {
         Klient klient = new Klient("K1", "Anna");
         Sprzet s1 = sprzet("S1");
-        klient.wypozycz(s1, TERMIN);
+        klient.wypozycz(s1, START, TERMIN);
 
         klient.zwroc(s1, TERMIN, KARA);
 
@@ -64,8 +65,8 @@ class KlientTest {
         Klient klient = new Klient("K1", "Anna");
         Sprzet s1 = sprzet("S1");
         Sprzet s2 = sprzet("S2");
-        klient.wypozycz(s1, TERMIN);
-        klient.wypozycz(s2, TERMIN);
+        klient.wypozycz(s1, START, TERMIN);
+        klient.wypozycz(s2, START, TERMIN);
 
         Pieniadze spozniony = klient.zwroc(s1, TERMIN.plusDays(2), KARA);
         Pieniadze wTerminie = klient.zwroc(s2, TERMIN, KARA);

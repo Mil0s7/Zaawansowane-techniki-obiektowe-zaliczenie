@@ -16,11 +16,6 @@ public class Wypozyczenie {
         this.terminZwrotu = terminZwrotu;
     }
 
-    // ponytail: tymczasowy konstruktor bez daty początku, znika w następnym kroku (Klient podaje obie daty)
-    public Wypozyczenie(Sprzet sprzet, LocalDate terminZwrotu) {
-        this(sprzet, null, terminZwrotu);
-    }
-
     /** Cena wynajmu: stawka dzienna razy liczba dni od wypożyczenia do terminu zwrotu (minimum 1 dzień). */
     public Pieniadze cenaWynajmu() {
         long dni = Math.max(1, ChronoUnit.DAYS.between(dataWypozyczenia, terminZwrotu));

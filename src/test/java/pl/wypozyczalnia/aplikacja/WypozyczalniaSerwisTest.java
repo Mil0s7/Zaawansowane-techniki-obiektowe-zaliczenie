@@ -16,6 +16,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class WypozyczalniaSerwisTest {
 
+    private static final LocalDate START = LocalDate.of(2026, 12, 7);
     private static final LocalDate TERMIN = LocalDate.of(2026, 12, 10);
 
     private Repozytorium<Klient> klienci;
@@ -33,21 +34,21 @@ class WypozyczalniaSerwisTest {
 
     @Test
     void klient_wypozycza_dostepny_sprzet() {
-        serwis.wypozycz("K1", "S1", TERMIN);
+        serwis.wypozycz("K1", "S1", START, TERMIN);
 
         assertThat(sprzety.znajdzPoId("S1").orElseThrow().czyDostepny()).isFalse();
     }
 
     @Test
     void nie_mozna_wypozyczyc_dla_nieistniejacego_klienta() {
-        assertThatThrownBy(() -> serwis.wypozycz("brak", "S1", TERMIN))
+        assertThatThrownBy(() -> serwis.wypozycz("brak", "S1", START, TERMIN))
                 .isInstanceOf(BladDomenowy.class)
                 .hasMessageContaining("klienta");
     }
 
     @Test
     void nie_mozna_wypozyczyc_nieistniejacego_sprzetu() {
-        assertThatThrownBy(() -> serwis.wypozycz("K1", "brak", TERMIN))
+        assertThatThrownBy(() -> serwis.wypozycz("K1", "brak", START, TERMIN))
                 .isInstanceOf(BladDomenowy.class)
                 .hasMessageContaining("sprzętu");
     }

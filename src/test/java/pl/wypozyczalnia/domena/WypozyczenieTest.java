@@ -9,7 +9,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class WypozyczenieTest {
 
     private final Sprzet wiertarka = new Sprzet("S1", "Wiertarka", Pieniadze.zl("20"));
-    private final Wypozyczenie wypozyczenie = new Wypozyczenie(wiertarka, LocalDate.of(2026, 12, 10));
+    private final Wypozyczenie wypozyczenie = new Wypozyczenie(wiertarka, LocalDate.of(2026, 12, 7), LocalDate.of(2026, 12, 10));
     private final PolitykaKar kara = new KaraProcentowa(50);
 
     @Test

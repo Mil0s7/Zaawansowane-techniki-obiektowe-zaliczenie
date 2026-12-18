@@ -8,6 +8,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class RabatDlaStalegoKlientaTest {
 
+    private static final LocalDate START = LocalDate.of(2026, 12, 7);
     private static final LocalDate TERMIN = LocalDate.of(2026, 12, 10);
     private static final PolitykaKar KARA = new KaraProcentowa(50);
 
@@ -17,7 +18,7 @@ class RabatDlaStalegoKlientaTest {
         Klient klient = new Klient("K1", "Anna");
         for (int i = 0; i < zakonczone; i++) {
             Sprzet sprzet = new Sprzet("S" + i, "Sprzęt", Pieniadze.zl("10"));
-            klient.wypozycz(sprzet, TERMIN);
+            klient.wypozycz(sprzet, START, TERMIN);
             klient.zwroc(sprzet, TERMIN, KARA);
         }
         return klient;

@@ -18,10 +18,10 @@ public class WypozyczalniaSerwis {
         this.sprzety = sprzety;
     }
 
-    public void wypozycz(String klientId, String sprzetId, LocalDate terminZwrotu) {
+    public void wypozycz(String klientId, String sprzetId, LocalDate dataWypozyczenia, LocalDate terminZwrotu) {
         Klient klient = znajdzKlienta(klientId);
         Sprzet sprzet = znajdzSprzet(sprzetId);
-        klient.wypozycz(sprzet, terminZwrotu);
+        klient.wypozycz(sprzet, dataWypozyczenia, terminZwrotu);
     }
 
     private Klient znajdzKlienta(String id) {
