@@ -102,4 +102,22 @@ class KonsolaTest {
     void opcja_zwroc_odrzuca_zla_date() {
         assertThat(uruchomZWejsciem("2\nK1\nS1\nwczoraj\n0\n")).contains("Błąd: niepoprawna data");
     }
+
+    @Test
+    void opcja_lista_pokazuje_aktywne_wypozyczenia_klienta() {
+        klienci.zapisz(new Klient("K1", "Anna"));
+        sprzety.zapisz(new Sprzet("S1", "Wiertarka", Pieniadze.zl("20")));
+
+        String wynik = uruchomZWejsciem("1\nK1\nS1\n2026-12-07\n2026-12-10\n3\nK1\n0\n");
+
+        assertThat(wynik).contains("- Wiertarka, zwrot do 2026-12-10");
+    }
+
+    @Test
+    void opcja_lista_informuje_gdy_klient_nic_nie_wypozyczyl_albo_nie_istnieje() {
+        klienci.zapisz(new Klient("K1", "Anna"));
+
+        assertThat(uruchomZWejsciem("3\nK1\n0\n")).contains("Klient K1 nie ma aktywnych wypożyczeń.");
+        assertThat(uruchomZWejsciem("3\nbrak\n0\n")).contains("Błąd: Nie znaleziono klienta o id: brak");
+    }
 }

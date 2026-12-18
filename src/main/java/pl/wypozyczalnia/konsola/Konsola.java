@@ -3,12 +3,14 @@ package pl.wypozyczalnia.konsola;
 import pl.wypozyczalnia.aplikacja.WypozyczalniaSerwis;
 import pl.wypozyczalnia.domena.BladDomenowy;
 import pl.wypozyczalnia.domena.Pieniadze;
+import pl.wypozyczalnia.domena.Wypozyczenie;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 
 /** Interfejs użytkownika: menu w konsoli. Czyta z podanego wejścia i pisze na podane wyjście, więc da się go testować. */
 public class Konsola {
@@ -37,6 +39,10 @@ public class Konsola {
             }
             if (wybor.equals("2")) {
                 zwroc();
+                continue;
+            }
+            if (wybor.equals("3")) {
+                pokazWypozyczenia();
                 continue;
             }
             wyjscie.println("Nieznana opcja: '" + wybor + "'. Wybierz numer z menu.");
@@ -68,6 +74,21 @@ public class Konsola {
         }
     }
 
+    private void pokazWypozyczenia() {
+        try {
+            String klientId = zapytaj("Id klienta: ");
+            List<Wypozyczenie> lista = serwis.wypozyczeniaKlienta(klientId);
+            if (lista.isEmpty()) {
+                wyjscie.println("Klient " + klientId + " nie ma aktywnych wypożyczeń.");
+            }
+            for (Wypozyczenie w : lista) {
+                wyjscie.println("- " + w.sprzet().nazwa() + ", zwrot do " + w.terminZwrotu());
+            }
+        } catch (BladDomenowy | DateTimeParseException | IllegalArgumentException e) {
+            wyjscie.println("Błąd: " + komunikat(e));
+        }
+    }
+
     private String komunikat(Exception e) {
         return e instanceof DateTimeParseException ? "niepoprawna data, użyj formatu RRRR-MM-DD" : e.getMessage();
     }
@@ -90,6 +111,7 @@ public class Konsola {
         wyjscie.println("=== Wypożyczalnia sprzętu ===");
         wyjscie.println("1. Wypożycz sprzęt");
         wyjscie.println("2. Zwróć sprzęt");
+        wyjscie.println("3. Pokaż wypożyczenia klienta");
         wyjscie.println("0. Wyjście");
         wyjscie.print("Wybierz opcję: ");
     }

@@ -29,6 +29,10 @@ public class Wypozyczenie {
         return sprzet;
     }
 
+    public LocalDate terminZwrotu() {
+        return terminZwrotu;
+    }
+
     public Pieniadze obliczKare(LocalDate dataZwrotu, PolitykaKar polityka) {
         long dniSpoznienia = Math.max(0, ChronoUnit.DAYS.between(terminZwrotu, dataZwrotu));
         return polityka.oblicz(sprzet.stawkaDzienna(), dniSpoznienia);
