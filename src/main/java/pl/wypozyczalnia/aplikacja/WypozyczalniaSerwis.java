@@ -10,6 +10,7 @@ import pl.wypozyczalnia.domena.Repozytorium;
 import pl.wypozyczalnia.domena.Sprzet;
 
 import java.time.LocalDate;
+import java.util.List;
 
 /** Warstwa aplikacji: przypadki użycia. Sama nie ma reguł biznesowych, tylko łączy obiekty domeny. */
 public class WypozyczalniaSerwis {
@@ -41,6 +42,11 @@ public class WypozyczalniaSerwis {
         Pieniadze cenaPoRabacie = politykaRabatu.zastosuj(wypozyczenie.cenaWynajmu(), klient);
         Pieniadze kara = wypozyczenie.obliczKare(dataZwrotu, politykaKar);
         return cenaPoRabacie.dodaj(kara);
+    }
+
+    /** Lista aktywnych wypożyczeń klienta. */
+    public List<Wypozyczenie> wypozyczeniaKlienta(String klientId) {
+        return List.of(); // celowo niedokończone: czerwony test
     }
 
     private Klient znajdzKlienta(String id) {

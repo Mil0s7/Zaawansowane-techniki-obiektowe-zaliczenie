@@ -69,4 +69,25 @@ class KlientTest {
 
         assertThat(zakonczone.sprzet()).isEqualTo(s1);
     }
+
+    @Test
+    void aktywne_wypozyczenia_zawieraja_wypozyczony_sprzet_a_po_zwrocie_znikaja() {
+        Klient klient = new Klient("K1", "Anna");
+        Sprzet s1 = sprzet("S1");
+        klient.wypozycz(s1, START, TERMIN);
+
+        assertThat(klient.aktywneWypozyczenia()).extracting(Wypozyczenie::sprzet).containsExactly(s1);
+
+        klient.zwroc(s1);
+
+        assertThat(klient.aktywneWypozyczenia()).isEmpty();
+    }
+
+    @Test
+    void lista_aktywnych_wypozyczen_jest_tylko_do_odczytu() {
+        Klient klient = new Klient("K1", "Anna");
+
+        assertThatThrownBy(() -> klient.aktywneWypozyczenia().add(new Wypozyczenie(sprzet("S1"), START, TERMIN)))
+                .isInstanceOf(UnsupportedOperationException.class);
+    }
 }

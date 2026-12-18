@@ -94,4 +94,16 @@ class WypozyczalniaSerwisTest {
     void nie_mozna_zwrocic_sprzetu_ktorego_klient_nie_wypozyczyl() {
         assertThatThrownBy(() -> serwis.zwroc("K1", "S1", TERMIN)).isInstanceOf(BladDomenowy.class);
     }
+
+    @Test
+    void lista_wypozyczen_klienta_pokazuje_jego_sprzet() {
+        serwis.wypozycz("K1", "S1", START, TERMIN);
+
+        assertThat(serwis.wypozyczeniaKlienta("K1")).extracting(w -> w.sprzet().nazwa()).containsExactly("Wiertarka");
+    }
+
+    @Test
+    void nie_mozna_pobrac_listy_dla_nieistniejacego_klienta() {
+        assertThatThrownBy(() -> serwis.wypozyczeniaKlienta("brak")).isInstanceOf(BladDomenowy.class);
+    }
 }

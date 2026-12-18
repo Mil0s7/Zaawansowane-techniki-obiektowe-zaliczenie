@@ -42,6 +42,11 @@ public class Klient extends Encja {
         return wypozyczenie;
     }
 
+    /** Aktywne wypożyczenia: kopia tylko do odczytu, żeby nikt nie zmienił listy z zewnątrz. */
+    public List<Wypozyczenie> aktywneWypozyczenia() {
+        return List.of(); // celowo niedokończone: czerwony test
+    }
+
     public int zakonczoneWypozyczenia() {
         return zakonczoneWypozyczenia;
     }
