@@ -11,6 +11,9 @@ public class Wypozyczenie {
     private final LocalDate terminZwrotu;
 
     public Wypozyczenie(Sprzet sprzet, LocalDate dataWypozyczenia, LocalDate terminZwrotu) {
+        if (terminZwrotu.isBefore(dataWypozyczenia)) {
+            throw new BladDomenowy("Niepoprawny termin zwrotu: nie może być wcześniejszy niż data wypożyczenia");
+        }
         this.sprzet = sprzet;
         this.dataWypozyczenia = dataWypozyczenia;
         this.terminZwrotu = terminZwrotu;
