@@ -50,32 +50,28 @@ public class Konsola {
     }
 
     private void wypozycz() {
-        try {
+        obsluzBledy(() -> {
             String klientId = zapytaj("Id klienta: ");
             String sprzetId = zapytaj("Id sprzętu: ");
             LocalDate od = zapytajODate("Data wypożyczenia (RRRR-MM-DD): ");
             LocalDate doDnia = zapytajODate("Termin zwrotu (RRRR-MM-DD): ");
             serwis.wypozycz(klientId, sprzetId, od, doDnia);
             wyjscie.println("Wypożyczono sprzęt " + sprzetId + " klientowi " + klientId + ".");
-        } catch (BladDomenowy | DateTimeParseException | IllegalArgumentException e) {
-            wyjscie.println("Błąd: " + komunikat(e));
-        }
+        });
     }
 
     private void zwroc() {
-        try {
+        obsluzBledy(() -> {
             String klientId = zapytaj("Id klienta: ");
             String sprzetId = zapytaj("Id sprzętu: ");
             LocalDate dataZwrotu = zapytajODate("Data zwrotu (RRRR-MM-DD): ");
             Pieniadze doZaplaty = serwis.zwroc(klientId, sprzetId, dataZwrotu);
             wyjscie.println("Zwrócono sprzęt " + sprzetId + ". Do zapłaty: " + doZaplaty.kwota().toPlainString() + " zł.");
-        } catch (BladDomenowy | DateTimeParseException | IllegalArgumentException e) {
-            wyjscie.println("Błąd: " + komunikat(e));
-        }
+        });
     }
 
     private void pokazWypozyczenia() {
-        try {
+        obsluzBledy(() -> {
             String klientId = zapytaj("Id klienta: ");
             List<Wypozyczenie> lista = serwis.wypozyczeniaKlienta(klientId);
             if (lista.isEmpty()) {
@@ -84,6 +80,13 @@ public class Konsola {
             for (Wypozyczenie w : lista) {
                 wyjscie.println("- " + w.sprzet().nazwa() + ", zwrot do " + w.terminZwrotu());
             }
+        });
+    }
+
+    /** Wykonuje akcję użytkownika; błędne dane lub błąd domenowy to komunikat, a nie awaria programu. */
+    private void obsluzBledy(Runnable akcja) {
+        try {
+            akcja.run();
         } catch (BladDomenowy | DateTimeParseException | IllegalArgumentException e) {
             wyjscie.println("Błąd: " + komunikat(e));
         }
