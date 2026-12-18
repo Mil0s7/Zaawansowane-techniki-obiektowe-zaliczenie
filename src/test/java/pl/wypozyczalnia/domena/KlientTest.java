@@ -12,7 +12,6 @@ class KlientTest {
 
     private static final LocalDate START = LocalDate.of(2026, 12, 7);
     private static final LocalDate TERMIN = LocalDate.of(2026, 12, 10);
-    private static final PolitykaKar KARA = new KaraProcentowa(50);
 
     private Sprzet sprzet(String id) {
         return new Sprzet(id, "Sprzęt " + id, Pieniadze.zl("10"));
@@ -47,7 +46,7 @@ class KlientTest {
         Sprzet s1 = sprzet("S1");
         klient.wypozycz(s1, START, TERMIN);
 
-        klient.zwroc(s1, TERMIN, KARA);
+        klient.zwroc(s1);
 
         assertThat(s1.czyDostepny()).isTrue();
         assertThat(klient.zakonczoneWypozyczenia()).isEqualTo(1);
@@ -57,21 +56,17 @@ class KlientTest {
     void nie_mozna_zwrocic_sprzetu_ktorego_klient_nie_wypozyczyl() {
         Klient klient = new Klient("K1", "Anna");
 
-        assertThatThrownBy(() -> klient.zwroc(sprzet("S1"), TERMIN, KARA)).isInstanceOf(BladDomenowy.class);
+        assertThatThrownBy(() -> klient.zwroc(sprzet("S1"))).isInstanceOf(BladDomenowy.class);
     }
 
     @Test
-    void zwrot_po_terminie_zwraca_kare_a_w_terminie_zero() {
+    void zwrot_oddaje_wypozyczenie_tego_sprzetu() {
         Klient klient = new Klient("K1", "Anna");
         Sprzet s1 = sprzet("S1");
-        Sprzet s2 = sprzet("S2");
         klient.wypozycz(s1, START, TERMIN);
-        klient.wypozycz(s2, START, TERMIN);
 
-        Pieniadze spozniony = klient.zwroc(s1, TERMIN.plusDays(2), KARA);
-        Pieniadze wTerminie = klient.zwroc(s2, TERMIN, KARA);
+        Wypozyczenie zakonczone = klient.zwroc(s1);
 
-        assertThat(spozniony).isEqualTo(Pieniadze.zl("10"));
-        assertThat(wTerminie).isEqualTo(Pieniadze.ZERO);
+        assertThat(zakonczone.sprzet()).isEqualTo(s1);
     }
 }

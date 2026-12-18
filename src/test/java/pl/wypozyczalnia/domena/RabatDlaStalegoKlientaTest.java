@@ -10,7 +10,6 @@ class RabatDlaStalegoKlientaTest {
 
     private static final LocalDate START = LocalDate.of(2026, 12, 7);
     private static final LocalDate TERMIN = LocalDate.of(2026, 12, 10);
-    private static final PolitykaKar KARA = new KaraProcentowa(50);
 
     private final PolitykaRabatu rabat = new RabatDlaStalegoKlienta(10, 5);
 
@@ -19,7 +18,7 @@ class RabatDlaStalegoKlientaTest {
         for (int i = 0; i < zakonczone; i++) {
             Sprzet sprzet = new Sprzet("S" + i, "Sprzęt", Pieniadze.zl("10"));
             klient.wypozycz(sprzet, START, TERMIN);
-            klient.zwroc(sprzet, TERMIN, KARA);
+            klient.zwroc(sprzet);
         }
         return klient;
     }

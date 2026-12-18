@@ -30,8 +30,8 @@ public class Klient extends Encja {
         wypozyczenia.add(new Wypozyczenie(sprzet, dataWypozyczenia, terminZwrotu));
     }
 
-    /** Zwraca sprzęt i podaje karę za ewentualne spóźnienie (zero, gdy zwrot w terminie). */
-    public Pieniadze zwroc(Sprzet sprzet, LocalDate dataZwrotu, PolitykaKar politykaKar) {
+    /** Zwraca sprzęt i oddaje zakończone wypożyczenie (z niego liczymy cenę i karę). */
+    public Wypozyczenie zwroc(Sprzet sprzet) {
         Wypozyczenie wypozyczenie = wypozyczenia.stream()
                 .filter(w -> w.sprzet().equals(sprzet))
                 .findFirst()
@@ -39,7 +39,7 @@ public class Klient extends Encja {
         wypozyczenia.remove(wypozyczenie);
         sprzet.oznaczJakoZwrocony();
         zakonczoneWypozyczenia++;
-        return wypozyczenie.obliczKare(dataZwrotu, politykaKar);
+        return wypozyczenie;
     }
 
     public int zakonczoneWypozyczenia() {
