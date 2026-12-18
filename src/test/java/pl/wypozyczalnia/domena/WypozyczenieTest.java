@@ -28,4 +28,18 @@ class WypozyczenieTest {
     void zwrot_przed_terminem_nie_kosztuje_kary() {
         assertThat(wypozyczenie.obliczKare(LocalDate.of(2026, 12, 8), kara)).isEqualTo(Pieniadze.ZERO);
     }
+
+    @Test
+    void cena_wynajmu_to_stawka_razy_liczba_dni() {
+        Wypozyczenie trzyDni = new Wypozyczenie(wiertarka, LocalDate.of(2026, 12, 7), LocalDate.of(2026, 12, 10));
+
+        assertThat(trzyDni.cenaWynajmu()).isEqualTo(Pieniadze.zl("60"));
+    }
+
+    @Test
+    void wypozyczenie_na_jeden_dzien_kosztuje_jedna_stawke() {
+        Wypozyczenie tegoSamegoDnia = new Wypozyczenie(wiertarka, LocalDate.of(2026, 12, 10), LocalDate.of(2026, 12, 10));
+
+        assertThat(tegoSamegoDnia.cenaWynajmu()).isEqualTo(Pieniadze.zl("20"));
+    }
 }
