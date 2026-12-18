@@ -75,4 +75,31 @@ class KonsolaTest {
         assertThat(zlaData).contains("Błąd: niepoprawna data, użyj formatu RRRR-MM-DD").contains("Do widzenia!");
         assertThat(pusteId).contains("Błąd: wartość nie może być pusta").contains("Do widzenia!");
     }
+
+    @Test
+    void opcja_zwroc_podaje_kwote_do_zaplaty_z_kara() {
+        klienci.zapisz(new Klient("K1", "Anna"));
+        sprzety.zapisz(new Sprzet("S1", "Wiertarka", Pieniadze.zl("20")));
+
+        String wynik = uruchomZWejsciem(
+                "1\nK1\nS1\n2026-12-07\n2026-12-10\n2\nK1\nS1\n2026-12-12\n0\n");
+
+        assertThat(wynik).contains("Zwrócono sprzęt S1. Do zapłaty: 80.00 zł.");
+        assertThat(sprzety.znajdzPoId("S1").orElseThrow().czyDostepny()).isTrue();
+    }
+
+    @Test
+    void opcja_zwroc_pokazuje_blad_gdy_klient_nie_wypozyczyl_sprzetu() {
+        klienci.zapisz(new Klient("K1", "Anna"));
+        sprzety.zapisz(new Sprzet("S1", "Wiertarka", Pieniadze.zl("20")));
+
+        String wynik = uruchomZWejsciem("2\nK1\nS1\n2026-12-12\n0\n");
+
+        assertThat(wynik).contains("Błąd: Klient nie wypożyczył sprzętu 'Wiertarka'").contains("Do widzenia!");
+    }
+
+    @Test
+    void opcja_zwroc_odrzuca_zla_date() {
+        assertThat(uruchomZWejsciem("2\nK1\nS1\nwczoraj\n0\n")).contains("Błąd: niepoprawna data");
+    }
 }

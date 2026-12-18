@@ -2,6 +2,7 @@ package pl.wypozyczalnia.konsola;
 
 import pl.wypozyczalnia.aplikacja.WypozyczalniaSerwis;
 import pl.wypozyczalnia.domena.BladDomenowy;
+import pl.wypozyczalnia.domena.Pieniadze;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -34,6 +35,10 @@ public class Konsola {
                 wypozycz();
                 continue;
             }
+            if (wybor.equals("2")) {
+                zwroc();
+                continue;
+            }
             wyjscie.println("Nieznana opcja: '" + wybor + "'. Wybierz numer z menu.");
         }
     }
@@ -46,6 +51,18 @@ public class Konsola {
             LocalDate doDnia = zapytajODate("Termin zwrotu (RRRR-MM-DD): ");
             serwis.wypozycz(klientId, sprzetId, od, doDnia);
             wyjscie.println("Wypożyczono sprzęt " + sprzetId + " klientowi " + klientId + ".");
+        } catch (BladDomenowy | DateTimeParseException | IllegalArgumentException e) {
+            wyjscie.println("Błąd: " + komunikat(e));
+        }
+    }
+
+    private void zwroc() {
+        try {
+            String klientId = zapytaj("Id klienta: ");
+            String sprzetId = zapytaj("Id sprzętu: ");
+            LocalDate dataZwrotu = zapytajODate("Data zwrotu (RRRR-MM-DD): ");
+            Pieniadze doZaplaty = serwis.zwroc(klientId, sprzetId, dataZwrotu);
+            wyjscie.println("Zwrócono sprzęt " + sprzetId + ". Do zapłaty: " + doZaplaty.kwota().toPlainString() + " zł.");
         } catch (BladDomenowy | DateTimeParseException | IllegalArgumentException e) {
             wyjscie.println("Błąd: " + komunikat(e));
         }
@@ -72,6 +89,7 @@ public class Konsola {
         wyjscie.println();
         wyjscie.println("=== Wypożyczalnia sprzętu ===");
         wyjscie.println("1. Wypożycz sprzęt");
+        wyjscie.println("2. Zwróć sprzęt");
         wyjscie.println("0. Wyjście");
         wyjscie.print("Wybierz opcję: ");
     }
