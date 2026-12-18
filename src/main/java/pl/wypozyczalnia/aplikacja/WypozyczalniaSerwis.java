@@ -2,6 +2,9 @@ package pl.wypozyczalnia.aplikacja;
 
 import pl.wypozyczalnia.domena.BladDomenowy;
 import pl.wypozyczalnia.domena.Klient;
+import pl.wypozyczalnia.domena.Pieniadze;
+import pl.wypozyczalnia.domena.PolitykaKar;
+import pl.wypozyczalnia.domena.PolitykaRabatu;
 import pl.wypozyczalnia.domena.Repozytorium;
 import pl.wypozyczalnia.domena.Sprzet;
 
@@ -12,16 +15,26 @@ public class WypozyczalniaSerwis {
 
     private final Repozytorium<Klient> klienci;
     private final Repozytorium<Sprzet> sprzety;
+    private final PolitykaKar politykaKar;
+    private final PolitykaRabatu politykaRabatu;
 
-    public WypozyczalniaSerwis(Repozytorium<Klient> klienci, Repozytorium<Sprzet> sprzety) {
+    public WypozyczalniaSerwis(Repozytorium<Klient> klienci, Repozytorium<Sprzet> sprzety,
+                               PolitykaKar politykaKar, PolitykaRabatu politykaRabatu) {
         this.klienci = klienci;
         this.sprzety = sprzety;
+        this.politykaKar = politykaKar;
+        this.politykaRabatu = politykaRabatu;
     }
 
     public void wypozycz(String klientId, String sprzetId, LocalDate dataWypozyczenia, LocalDate terminZwrotu) {
         Klient klient = znajdzKlienta(klientId);
         Sprzet sprzet = znajdzSprzet(sprzetId);
         klient.wypozycz(sprzet, dataWypozyczenia, terminZwrotu);
+    }
+
+    /** Zwraca sprzęt i podaje kwotę do zapłaty: cena wynajmu z rabatem plus kara (kary rabat nie obejmuje). */
+    public Pieniadze zwroc(String klientId, String sprzetId, LocalDate dataZwrotu) {
+        return Pieniadze.ZERO; // celowo niedokończone: czerwony test
     }
 
     private Klient znajdzKlienta(String id) {
