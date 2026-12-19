@@ -26,14 +26,14 @@ public class Main {
 
         Repozytorium<Klient> klienci = new PamieciowoRepozytorium<>();
         Repozytorium<Sprzet> sprzety = new PamieciowoRepozytorium<>();
-        klienci.zapisz(new Klient("K1", "Anna"));
-        klienci.zapisz(new Klient("K2", "Piotr"));
-        sprzety.zapisz(new Sprzet("S1", "Wiertarka", Pieniadze.zl("20")));
-        sprzety.zapisz(new Sprzet("S2", "Szlifierka", Pieniadze.zl("15")));
-        sprzety.zapisz(new Sprzet("S3", "Drabina", Pieniadze.zl("10")));
-
         WypozyczalniaSerwis serwis = new WypozyczalniaSerwis(
                 klienci, sprzety, new KaraProcentowa(50), new RabatDlaStalegoKlienta(10, 5), new BrakZaleglosci(), new FabrykaEncji());
+        serwis.dodajKlienta("Anna");
+        serwis.dodajKlienta("Piotr");
+        serwis.dodajSprzet("Wiertarka", Pieniadze.zl("20"));
+        serwis.dodajSprzet("Szlifierka", Pieniadze.zl("15"));
+        serwis.dodajSprzet("Drabina", Pieniadze.zl("10"));
+
         new Konsola(wejscie, wyjscie, serwis).uruchom();
     }
 }

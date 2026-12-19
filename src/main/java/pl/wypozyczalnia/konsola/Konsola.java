@@ -2,7 +2,9 @@ package pl.wypozyczalnia.konsola;
 
 import pl.wypozyczalnia.aplikacja.WypozyczalniaSerwis;
 import pl.wypozyczalnia.domena.BladDomenowy;
+import pl.wypozyczalnia.domena.Klient;
 import pl.wypozyczalnia.domena.Pieniadze;
+import pl.wypozyczalnia.domena.Sprzet;
 import pl.wypozyczalnia.domena.Wypozyczenie;
 
 import java.io.BufferedReader;
@@ -45,6 +47,14 @@ public class Konsola {
                 pokazWypozyczenia();
                 continue;
             }
+            if (wybor.equals("4")) {
+                dodajKlienta();
+                continue;
+            }
+            if (wybor.equals("5")) {
+                dodajSprzet();
+                continue;
+            }
             wyjscie.println("Nieznana opcja: '" + wybor + "'. Wybierz numer z menu.");
         }
     }
@@ -83,6 +93,22 @@ public class Konsola {
         });
     }
 
+    private void dodajKlienta() {
+        obsluzBledy(() -> {
+            Klient klient = serwis.dodajKlienta(zapytaj("Imię klienta: "));
+            wyjscie.println("Dodano klienta " + klient.imie() + " z id " + klient.id() + ".");
+        });
+    }
+
+    private void dodajSprzet() {
+        obsluzBledy(() -> {
+            String nazwa = zapytaj("Nazwa sprzętu: ");
+            Pieniadze stawka = Pieniadze.zl(zapytaj("Stawka dzienna w zł (np. 12.50): "));
+            Sprzet sprzet = serwis.dodajSprzet(nazwa, stawka);
+            wyjscie.println("Dodano sprzęt " + sprzet.nazwa() + " z id " + sprzet.id() + ".");
+        });
+    }
+
     /** Wykonuje akcję użytkownika; błędne dane lub błąd domenowy to komunikat, a nie awaria programu. */
     private void obsluzBledy(Runnable akcja) {
         try {
@@ -93,7 +119,13 @@ public class Konsola {
     }
 
     private String komunikat(Exception e) {
-        return e instanceof DateTimeParseException ? "niepoprawna data, użyj formatu RRRR-MM-DD" : e.getMessage();
+        if (e instanceof DateTimeParseException) {
+            return "niepoprawna data, użyj formatu RRRR-MM-DD";
+        }
+        if (e instanceof NumberFormatException) {
+            return "niepoprawna kwota, wpisz liczbę, np. 12.50";
+        }
+        return e.getMessage();
     }
 
     private String zapytaj(String pytanie) {
@@ -115,6 +147,8 @@ public class Konsola {
         wyjscie.println("1. Wypożycz sprzęt");
         wyjscie.println("2. Zwróć sprzęt");
         wyjscie.println("3. Pokaż wypożyczenia klienta");
+        wyjscie.println("4. Dodaj klienta");
+        wyjscie.println("5. Dodaj sprzęt");
         wyjscie.println("0. Wyjście");
         wyjscie.print("Wybierz opcję: ");
     }

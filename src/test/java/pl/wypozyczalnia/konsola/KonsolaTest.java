@@ -122,4 +122,25 @@ class KonsolaTest {
         assertThat(uruchomZWejsciem("3\nK1\n0\n")).contains("Klient K1 nie ma aktywnych wypożyczeń.");
         assertThat(uruchomZWejsciem("3\nbrak\n0\n")).contains("Błąd: Nie znaleziono klienta o id: brak");
     }
+
+    @Test
+    void opcja_dodaj_klienta_nadaje_id_i_zapisuje_klienta() {
+        String wynik = uruchomZWejsciem("4\nAnna\n0\n");
+
+        assertThat(wynik).contains("Dodano klienta Anna z id K1.");
+        assertThat(klienci.znajdzPoId("K1")).isPresent();
+    }
+
+    @Test
+    void opcja_dodaj_sprzet_nadaje_id_i_odrzuca_bledne_dane() {
+        String poprawny = uruchomZWejsciem("5\nDrabina\n12.50\n0\n");
+        String zlaKwota = uruchomZWejsciem("5\nDrabina\nabc\n0\n");
+        String ujemna = uruchomZWejsciem("5\nDrabina\n-5\n0\n");
+        String bezNazwy = uruchomZWejsciem("5\n\n0\n");
+
+        assertThat(poprawny).contains("Dodano sprzęt Drabina z id S1.");
+        assertThat(zlaKwota).contains("Błąd: niepoprawna kwota").contains("Do widzenia!");
+        assertThat(ujemna).contains("Błąd: Kwota nie może być pusta ani ujemna").contains("Do widzenia!");
+        assertThat(bezNazwy).contains("Błąd: wartość nie może być pusta").contains("Do widzenia!");
+    }
 }
