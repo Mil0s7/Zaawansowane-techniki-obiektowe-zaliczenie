@@ -21,7 +21,7 @@ mvn compile
 java -cp target/classes pl.wypozyczalnia.Main
 ```
 
-Po starcie pojawia się menu: 1 wypożycz sprzęt, 2 zwróć sprzęt, 3 pokaż wypożyczenia klienta, 0 wyjście. Daty wpisuje się w formacie `RRRR-MM-DD`.
+Po starcie pojawia się menu: 1 wypożycz sprzęt, 2 zwróć sprzęt, 3 pokaż wypożyczenia klienta, 4 dodaj klienta, 5 dodaj sprzęt, 6 pokaż spóźnione zwroty, 0 wyjście. Daty wpisuje się w formacie `RRRR-MM-DD`, stawkę dzienną w złotych (np. `12.50`). Id nowych klientów i sprzętu (K3, S4, ...) nadaje aplikacja.
 
 Aplikacja startuje z przykładowymi danymi (dane są tylko w pamięci i znikają po zamknięciu programu):
 
@@ -38,6 +38,8 @@ Przykład: wybierz `1`, podaj `K1`, `S1`, `2026-12-07`, `2026-12-10`. Potem `2`,
 - Termin zwrotu nie może być wcześniejszy niż data wypożyczenia.
 - Kara za spóźnienie: 50% dziennej stawki za każdy dzień spóźnienia (bez rabatu).
 - Rabat 10% na cenę wynajmu dla stałego klienta (co najmniej 5 zakończonych wypożyczeń).
+- Klient z niezwróconym sprzętem po terminie nie może wypożyczyć kolejnego.
+- Klient musi mieć imię, sprzęt nazwę, a kwoty nie mogą być ujemne.
 
 ## Architektura
 
