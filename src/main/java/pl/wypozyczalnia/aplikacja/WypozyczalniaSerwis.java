@@ -12,6 +12,7 @@ import pl.wypozyczalnia.domena.Repozytorium;
 import pl.wypozyczalnia.domena.Sprzet;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Warstwa aplikacji: przypadki użycia. Sama nie ma reguł biznesowych, tylko łączy obiekty domeny. */
@@ -23,6 +24,7 @@ public class WypozyczalniaSerwis {
     private final PolitykaRabatu politykaRabatu;
     private final KontrolaWypozyczenia kontrole;
     private final FabrykaEncji fabryka;
+    private final List<ObserwatorZwrotu> obserwatorzy = new ArrayList<>();
 
     public WypozyczalniaSerwis(Repozytorium<Klient> klienci, Repozytorium<Sprzet> sprzety,
                                PolitykaKar politykaKar, PolitykaRabatu politykaRabatu,
@@ -33,6 +35,10 @@ public class WypozyczalniaSerwis {
         this.politykaRabatu = politykaRabatu;
         this.kontrole = kontrole;
         this.fabryka = fabryka;
+    }
+
+    public void dodajObserwatora(ObserwatorZwrotu obserwator) {
+        // celowo niedokończone: czerwony test
     }
 
     public Klient dodajKlienta(String imie) {
