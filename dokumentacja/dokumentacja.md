@@ -143,7 +143,7 @@ try { ... } catch (BladDomenowy | DateTimeParseException | IllegalArgumentExcept
 private void wypozycz() { obsluzBledy(() -> { ... }); }
 ```
 
-**2. Długi łańcuch `if` w pętli menu** (zastąpienie instrukcji warunkowych przez `switch`). Sześć niemal identycznych bloków `if (wybor.equals("N")) { akcja(); continue; }`. Przed: `5daf6a7`, po: commit „Refaktoryzacja: zastąp łańcuch if w menu konsoli instrukcją switch".
+**2. Długi łańcuch `if` w pętli menu** (zastąpienie instrukcji warunkowych przez `switch`). Sześć niemal identycznych bloków `if (wybor.equals("N")) { akcja(); continue; }`. Przed: `5daf6a7`, po: `1795376`.
 
 ```java
 // przed
