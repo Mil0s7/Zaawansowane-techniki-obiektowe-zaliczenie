@@ -1,5 +1,6 @@
 package pl.wypozyczalnia.konsola;
 
+import pl.wypozyczalnia.aplikacja.RejestrSpoznien;
 import pl.wypozyczalnia.aplikacja.WypozyczalniaSerwis;
 import pl.wypozyczalnia.domena.BladDomenowy;
 import pl.wypozyczalnia.domena.Klient;
@@ -20,11 +21,14 @@ public class Konsola {
     private final BufferedReader wejscie;
     private final PrintStream wyjscie;
     private final WypozyczalniaSerwis serwis;
+    private final RejestrSpoznien rejestrSpoznien;
 
-    public Konsola(BufferedReader wejscie, PrintStream wyjscie, WypozyczalniaSerwis serwis) {
+    public Konsola(BufferedReader wejscie, PrintStream wyjscie, WypozyczalniaSerwis serwis,
+                   RejestrSpoznien rejestrSpoznien) {
         this.wejscie = wejscie;
         this.wyjscie = wyjscie;
         this.serwis = serwis;
+        this.rejestrSpoznien = rejestrSpoznien;
     }
 
     public void uruchom() {
@@ -53,6 +57,10 @@ public class Konsola {
             }
             if (wybor.equals("5")) {
                 dodajSprzet();
+                continue;
+            }
+            if (wybor.equals("6")) {
+                pokazSpoznienia();
                 continue;
             }
             wyjscie.println("Nieznana opcja: '" + wybor + "'. Wybierz numer z menu.");
@@ -91,6 +99,15 @@ public class Konsola {
                 wyjscie.println("- " + w.sprzet().nazwa() + ", zwrot do " + w.terminZwrotu());
             }
         });
+    }
+
+    private void pokazSpoznienia() {
+        if (rejestrSpoznien.spoznienia().isEmpty()) {
+            wyjscie.println("Brak spóźnionych zwrotów.");
+        }
+        for (RejestrSpoznien.Spoznienie s : rejestrSpoznien.spoznienia()) {
+            wyjscie.println("- klient " + s.klientId() + ", " + s.nazwaSprzetu() + ", kara " + s.kara().kwota().toPlainString() + " zł");
+        }
     }
 
     private void dodajKlienta() {
@@ -149,6 +166,7 @@ public class Konsola {
         wyjscie.println("3. Pokaż wypożyczenia klienta");
         wyjscie.println("4. Dodaj klienta");
         wyjscie.println("5. Dodaj sprzęt");
+        wyjscie.println("6. Pokaż spóźnione zwroty");
         wyjscie.println("0. Wyjście");
         wyjscie.print("Wybierz opcję: ");
     }

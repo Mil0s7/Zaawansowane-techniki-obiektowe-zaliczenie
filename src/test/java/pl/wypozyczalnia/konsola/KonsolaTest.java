@@ -1,6 +1,7 @@
 package pl.wypozyczalnia.konsola;
 
 import org.junit.jupiter.api.Test;
+import pl.wypozyczalnia.aplikacja.RejestrSpoznien;
 import pl.wypozyczalnia.aplikacja.WypozyczalniaSerwis;
 import pl.wypozyczalnia.domena.BrakZaleglosci;
 import pl.wypozyczalnia.domena.FabrykaEncji;
@@ -27,10 +28,16 @@ class KonsolaTest {
     private final WypozyczalniaSerwis serwis =
             new WypozyczalniaSerwis(klienci, sprzety, new KaraProcentowa(50), new RabatDlaStalegoKlienta(10, 5), new BrakZaleglosci(), new FabrykaEncji());
 
+    private final RejestrSpoznien rejestr = new RejestrSpoznien();
+
+    {
+        serwis.dodajObserwatora(rejestr);
+    }
+
     private String uruchomZWejsciem(String wpisane) {
         ByteArrayOutputStream bufor = new ByteArrayOutputStream();
         PrintStream wyjscie = new PrintStream(bufor, true, StandardCharsets.UTF_8);
-        new Konsola(new BufferedReader(new StringReader(wpisane)), wyjscie, serwis).uruchom();
+        new Konsola(new BufferedReader(new StringReader(wpisane)), wyjscie, serwis, rejestr).uruchom();
         return bufor.toString(StandardCharsets.UTF_8);
     }
 
@@ -142,5 +149,21 @@ class KonsolaTest {
         assertThat(zlaKwota).contains("Błąd: niepoprawna kwota").contains("Do widzenia!");
         assertThat(ujemna).contains("Błąd: Kwota nie może być pusta ani ujemna").contains("Do widzenia!");
         assertThat(bezNazwy).contains("Błąd: wartość nie może być pusta").contains("Do widzenia!");
+    }
+
+    @Test
+    void opcja_spoznienia_pokazuje_spozniony_zwrot_z_kara() {
+        klienci.zapisz(new Klient("K1", "Anna"));
+        sprzety.zapisz(new Sprzet("S1", "Wiertarka", Pieniadze.zl("20")));
+
+        String wynik = uruchomZWejsciem(
+                "1\nK1\nS1\n2026-12-07\n2026-12-10\n2\nK1\nS1\n2026-12-12\n6\n0\n");
+
+        assertThat(wynik).contains("- klient K1, Wiertarka, kara 20.00 zł");
+    }
+
+    @Test
+    void opcja_spoznienia_informuje_gdy_nikt_sie_nie_spoznil() {
+        assertThat(uruchomZWejsciem("6\n0\n")).contains("Brak spóźnionych zwrotów.");
     }
 }

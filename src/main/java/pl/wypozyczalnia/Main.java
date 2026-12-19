@@ -1,5 +1,6 @@
 package pl.wypozyczalnia;
 
+import pl.wypozyczalnia.aplikacja.RejestrSpoznien;
 import pl.wypozyczalnia.aplikacja.WypozyczalniaSerwis;
 import pl.wypozyczalnia.domena.BrakZaleglosci;
 import pl.wypozyczalnia.domena.FabrykaEncji;
@@ -28,12 +29,14 @@ public class Main {
         Repozytorium<Sprzet> sprzety = new PamieciowoRepozytorium<>();
         WypozyczalniaSerwis serwis = new WypozyczalniaSerwis(
                 klienci, sprzety, new KaraProcentowa(50), new RabatDlaStalegoKlienta(10, 5), new BrakZaleglosci(), new FabrykaEncji());
+        RejestrSpoznien rejestrSpoznien = new RejestrSpoznien();
+        serwis.dodajObserwatora(rejestrSpoznien);
         serwis.dodajKlienta("Anna");
         serwis.dodajKlienta("Piotr");
         serwis.dodajSprzet("Wiertarka", Pieniadze.zl("20"));
         serwis.dodajSprzet("Szlifierka", Pieniadze.zl("15"));
         serwis.dodajSprzet("Drabina", Pieniadze.zl("10"));
 
-        new Konsola(wejscie, wyjscie, serwis).uruchom();
+        new Konsola(wejscie, wyjscie, serwis, rejestrSpoznien).uruchom();
     }
 }
