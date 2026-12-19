@@ -39,31 +39,15 @@ public class Konsola {
                 wyjscie.println("Do widzenia!");
                 return;
             }
-            if (wybor.equals("1")) {
-                wypozycz();
-                continue;
+            switch (wybor) {
+                case "1" -> wypozycz();
+                case "2" -> zwroc();
+                case "3" -> pokazWypozyczenia();
+                case "4" -> dodajKlienta();
+                case "5" -> dodajSprzet();
+                case "6" -> pokazSpoznienia();
+                default -> wyjscie.println("Nieznana opcja: '" + wybor + "'. Wybierz numer z menu.");
             }
-            if (wybor.equals("2")) {
-                zwroc();
-                continue;
-            }
-            if (wybor.equals("3")) {
-                pokazWypozyczenia();
-                continue;
-            }
-            if (wybor.equals("4")) {
-                dodajKlienta();
-                continue;
-            }
-            if (wybor.equals("5")) {
-                dodajSprzet();
-                continue;
-            }
-            if (wybor.equals("6")) {
-                pokazSpoznienia();
-                continue;
-            }
-            wyjscie.println("Nieznana opcja: '" + wybor + "'. Wybierz numer z menu.");
         }
     }
 
