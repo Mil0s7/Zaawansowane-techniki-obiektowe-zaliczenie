@@ -159,4 +159,4 @@ switch (wybor) { case "1" -> wypozycz(); case "2" -> zwroc(); /* ... */ default 
 
 ## 6. Deklaracja użycia narzędzi AI
 
-Korzystałem z narzędzia Claude Code (Anthropic). Narzędzie napisało większość kodu w małych krokach (test, implementacja, refaktoryzacja), a ja zatwierdzałem każdy krok, podejmowałem decyzje o regułach biznesowych (np. rabat nie obejmuje kary) i odpowiadałem na pytania kontrolne w osobnych notatkach. Rozumiem działanie kodu, ale zaznaczam, że większość kodu została napisana przez narzędzie.
+Korzystałem z narzędzia Claude Code (Anthropic). Narzędzie napisało większość kodu w małych krokach (test, implementacja, refaktoryzacja), a ja zatwierdzałem każdy krok, podejmowałem decyzje o regułach biznesowych (np. rabat nie obejmuje kary) i odpowiadałem na pytania kontrolne w osobnych notatkach. Rozumiem działanie programu i reguły biznesowe, ale szczegółów implementacji kodu wciąż się uczę, a większość kodu została napisana przez narzędzie.
