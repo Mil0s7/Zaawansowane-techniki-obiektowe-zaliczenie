@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pl.wypozyczalnia.domena.BladDomenowy;
 import pl.wypozyczalnia.domena.BrakZaleglosci;
+import pl.wypozyczalnia.domena.FabrykaEncji;
 import pl.wypozyczalnia.domena.KaraProcentowa;
 import pl.wypozyczalnia.domena.Klient;
 import pl.wypozyczalnia.domena.Pieniadze;
@@ -30,7 +31,7 @@ class WypozyczalniaSerwisTest {
     void przygotuj() {
         klienci = new PamieciowoRepozytorium<>();
         sprzety = new PamieciowoRepozytorium<>();
-        serwis = new WypozyczalniaSerwis(klienci, sprzety, new KaraProcentowa(50), new RabatDlaStalegoKlienta(10, 5), new BrakZaleglosci());
+        serwis = new WypozyczalniaSerwis(klienci, sprzety, new KaraProcentowa(50), new RabatDlaStalegoKlienta(10, 5), new BrakZaleglosci(), new FabrykaEncji());
         klienci.zapisz(new Klient("K1", "Anna"));
         sprzety.zapisz(new Sprzet("S1", "Wiertarka", Pieniadze.zl("20")));
     }
@@ -116,5 +117,19 @@ class WypozyczalniaSerwisTest {
         assertThatThrownBy(() -> serwis.wypozycz("K1", "S2", TERMIN.plusDays(1), TERMIN.plusDays(5)))
                 .isInstanceOf(BladDomenowy.class)
                 .hasMessageContaining("zaległ");
+    }
+
+    @Test
+    void dodany_klient_i_sprzet_trafiaja_do_repozytoriow_z_nowym_id() {
+        Klient nowy = serwis.dodajKlienta("Piotr");
+        Sprzet drabina = serwis.dodajSprzet("Drabina", Pieniadze.zl("10"));
+
+        assertThat(klienci.znajdzPoId(nowy.id())).contains(nowy);
+        assertThat(sprzety.znajdzPoId(drabina.id())).contains(drabina);
+    }
+
+    @Test
+    void nie_mozna_dodac_klienta_bez_imienia() {
+        assertThatThrownBy(() -> serwis.dodajKlienta(" ")).isInstanceOf(BladDomenowy.class);
     }
 }

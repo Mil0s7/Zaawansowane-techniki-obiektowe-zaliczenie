@@ -1,6 +1,7 @@
 package pl.wypozyczalnia.aplikacja;
 
 import pl.wypozyczalnia.domena.BladDomenowy;
+import pl.wypozyczalnia.domena.FabrykaEncji;
 import pl.wypozyczalnia.domena.Klient;
 import pl.wypozyczalnia.domena.KontrolaWypozyczenia;
 import pl.wypozyczalnia.domena.Pieniadze;
@@ -21,15 +22,29 @@ public class WypozyczalniaSerwis {
     private final PolitykaKar politykaKar;
     private final PolitykaRabatu politykaRabatu;
     private final KontrolaWypozyczenia kontrole;
+    private final FabrykaEncji fabryka;
 
     public WypozyczalniaSerwis(Repozytorium<Klient> klienci, Repozytorium<Sprzet> sprzety,
                                PolitykaKar politykaKar, PolitykaRabatu politykaRabatu,
-                               KontrolaWypozyczenia kontrole) {
+                               KontrolaWypozyczenia kontrole, FabrykaEncji fabryka) {
         this.klienci = klienci;
         this.sprzety = sprzety;
         this.politykaKar = politykaKar;
         this.politykaRabatu = politykaRabatu;
         this.kontrole = kontrole;
+        this.fabryka = fabryka;
+    }
+
+    public Klient dodajKlienta(String imie) {
+        Klient klient = fabryka.nowyKlient(imie);
+        klienci.zapisz(klient);
+        return klient;
+    }
+
+    public Sprzet dodajSprzet(String nazwa, Pieniadze stawkaDzienna) {
+        Sprzet sprzet = fabryka.nowySprzet(nazwa, stawkaDzienna);
+        sprzety.zapisz(sprzet);
+        return sprzet;
     }
 
     public void wypozycz(String klientId, String sprzetId, LocalDate dataWypozyczenia, LocalDate terminZwrotu) {
