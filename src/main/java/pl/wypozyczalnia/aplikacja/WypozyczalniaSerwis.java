@@ -38,7 +38,7 @@ public class WypozyczalniaSerwis {
     }
 
     public void dodajObserwatora(ObserwatorZwrotu obserwator) {
-        // celowo niedokończone: czerwony test
+        obserwatorzy.add(obserwator);
     }
 
     public Klient dodajKlienta(String imie) {
@@ -65,8 +65,9 @@ public class WypozyczalniaSerwis {
         Klient klient = znajdzKlienta(klientId);
         Sprzet sprzet = znajdzSprzet(sprzetId);
         Wypozyczenie wypozyczenie = klient.zwroc(sprzet);
-        Pieniadze cenaPoRabacie = politykaRabatu.zastosuj(wypozyczenie.cenaWynajmu(), klient);
         Pieniadze kara = wypozyczenie.obliczKare(dataZwrotu, politykaKar);
+        Pieniadze cenaPoRabacie = politykaRabatu.zastosuj(wypozyczenie.cenaWynajmu(), klient);
+        obserwatorzy.forEach(o -> o.zwrocono(klient, sprzet, kara));
         return cenaPoRabacie.dodaj(kara);
     }
 

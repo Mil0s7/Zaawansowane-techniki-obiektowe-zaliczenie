@@ -17,7 +17,9 @@ public class RejestrSpoznien implements ObserwatorZwrotu {
 
     @Override
     public void zwrocono(Klient klient, Sprzet sprzet, Pieniadze kara) {
-        // celowo niedokończone: czerwony test
+        if (kara.kwota().signum() > 0) {
+            spoznienia.add(new Spoznienie(klient.id(), sprzet.nazwa(), kara));
+        }
     }
 
     public List<Spoznienie> spoznienia() {
