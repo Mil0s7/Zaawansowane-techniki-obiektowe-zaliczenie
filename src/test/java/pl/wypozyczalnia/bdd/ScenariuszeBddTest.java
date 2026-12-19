@@ -60,4 +60,25 @@ class ScenariuszeBddTest {
         // i czwarty sprzęt nadal jest dostępny dla innych klientów
         assertThat(sprzety.znajdzPoId("S4").orElseThrow().czyDostepny()).isTrue();
     }
+
+    // Scenariusz 2: rabat dla stałego klienta nie obejmuje kary
+    @Test
+    void scenariusz_staly_klient_ma_rabat_na_wynajem_ale_placi_pelna_kare() {
+        // Zakładając, że Piotr zakończył już 5 wypożyczeń (jest stałym klientem)
+        serwis.dodajKlienta("Piotr");
+        serwis.dodajSprzet("Wiertarka", Pieniadze.zl("20"));
+        serwis.dodajSprzet("Drabina", Pieniadze.zl("1"));
+        for (int i = 0; i < 5; i++) {
+            serwis.wypozycz("K1", "S2", START, TERMIN);
+            serwis.zwroc("K1", "S2", TERMIN);
+        }
+        // i wypożyczył wiertarkę (20 zł dziennie) na 3 dni
+        serwis.wypozycz("K1", "S1", START, TERMIN);
+
+        // Gdy oddaje ją dwa dni po terminie
+        Pieniadze doZaplaty = serwis.zwroc("K1", "S1", TERMIN.plusDays(2));
+
+        // Wtedy płaci 54 zł za wynajem (60 zł minus 10% rabatu) plus 20 zł kary bez rabatu
+        assertThat(doZaplaty).isEqualTo(Pieniadze.zl("74"));
+    }
 }
