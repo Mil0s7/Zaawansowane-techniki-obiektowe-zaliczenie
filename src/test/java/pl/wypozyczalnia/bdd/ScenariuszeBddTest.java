@@ -81,4 +81,27 @@ class ScenariuszeBddTest {
         // Wtedy płaci 54 zł za wynajem (60 zł minus 10% rabatu) plus 20 zł kary bez rabatu
         assertThat(doZaplaty).isEqualTo(Pieniadze.zl("74"));
     }
+
+    // Scenariusz 3: zaległy zwrot blokuje kolejne wypożyczenie
+    @Test
+    void scenariusz_klient_z_zaleglym_zwrotem_nie_wypozyczy_nowego_sprzetu_dopoki_nie_odda() {
+        // Zakładając, że Marek wypożyczył wiertarkę z terminem zwrotu 10.12 i jej nie oddał
+        serwis.dodajKlienta("Marek");
+        serwis.dodajSprzet("Wiertarka", Pieniadze.zl("20"));
+        serwis.dodajSprzet("Szlifierka", Pieniadze.zl("15"));
+        serwis.wypozycz("K1", "S1", START, TERMIN);
+        LocalDate dwaDniPoTerminie = TERMIN.plusDays(2);
+
+        // Gdy 12.12 próbuje wypożyczyć szlifierkę
+        assertThatThrownBy(() -> serwis.wypozycz("K1", "S2", dwaDniPoTerminie, dwaDniPoTerminie.plusDays(3)))
+                // Wtedy wypożyczenie zostaje odrzucone z informacją o zaległości
+                .isInstanceOf(BladDomenowy.class)
+                .hasMessageContaining("zaległ");
+        assertThat(sprzety.znajdzPoId("S2").orElseThrow().czyDostepny()).isTrue();
+
+        // a po oddaniu zaległej wiertarki ten sam klient może wypożyczyć szlifierkę
+        serwis.zwroc("K1", "S1", dwaDniPoTerminie);
+        serwis.wypozycz("K1", "S2", dwaDniPoTerminie, dwaDniPoTerminie.plusDays(3));
+        assertThat(sprzety.znajdzPoId("S2").orElseThrow().czyDostepny()).isFalse();
+    }
 }
