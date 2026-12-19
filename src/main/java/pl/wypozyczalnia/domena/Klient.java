@@ -15,6 +15,9 @@ public class Klient extends Encja {
 
     public Klient(String id, String imie) {
         super(id);
+        if (imie == null || imie.isBlank()) {
+            throw new BladDomenowy("Imię klienta nie może być puste");
+        }
         this.imie = imie;
     }
 

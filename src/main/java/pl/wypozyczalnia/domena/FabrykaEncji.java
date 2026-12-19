@@ -6,11 +6,16 @@ package pl.wypozyczalnia.domena;
  */
 public class FabrykaEncji {
 
+    private int licznikKlientow;
+    private int licznikSprzetu;
+
     public Klient nowyKlient(String imie) {
-        return new Klient("?", imie); // celowo niedokończone: czerwony test
+        licznikKlientow++;
+        return new Klient("K" + licznikKlientow, imie);
     }
 
     public Sprzet nowySprzet(String nazwa, Pieniadze stawkaDzienna) {
-        return new Sprzet("?", nazwa, stawkaDzienna); // celowo niedokończone: czerwony test
+        licznikSprzetu++;
+        return new Sprzet("S" + licznikSprzetu, nazwa, stawkaDzienna);
     }
 }
