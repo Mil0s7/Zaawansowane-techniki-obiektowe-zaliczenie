@@ -2,6 +2,7 @@ package pl.wypozyczalnia.konsola;
 
 import org.junit.jupiter.api.Test;
 import pl.wypozyczalnia.aplikacja.WypozyczalniaSerwis;
+import pl.wypozyczalnia.domena.BrakZaleglosci;
 import pl.wypozyczalnia.domena.KaraProcentowa;
 import pl.wypozyczalnia.domena.Klient;
 import pl.wypozyczalnia.domena.Pieniadze;
@@ -23,7 +24,7 @@ class KonsolaTest {
     private final Repozytorium<Klient> klienci = new PamieciowoRepozytorium<>();
     private final Repozytorium<Sprzet> sprzety = new PamieciowoRepozytorium<>();
     private final WypozyczalniaSerwis serwis =
-            new WypozyczalniaSerwis(klienci, sprzety, new KaraProcentowa(50), new RabatDlaStalegoKlienta(10, 5));
+            new WypozyczalniaSerwis(klienci, sprzety, new KaraProcentowa(50), new RabatDlaStalegoKlienta(10, 5), new BrakZaleglosci());
 
     private String uruchomZWejsciem(String wpisane) {
         ByteArrayOutputStream bufor = new ByteArrayOutputStream();

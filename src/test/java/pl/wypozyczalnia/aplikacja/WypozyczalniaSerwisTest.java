@@ -3,6 +3,7 @@ package pl.wypozyczalnia.aplikacja;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pl.wypozyczalnia.domena.BladDomenowy;
+import pl.wypozyczalnia.domena.BrakZaleglosci;
 import pl.wypozyczalnia.domena.KaraProcentowa;
 import pl.wypozyczalnia.domena.Klient;
 import pl.wypozyczalnia.domena.Pieniadze;
@@ -29,7 +30,7 @@ class WypozyczalniaSerwisTest {
     void przygotuj() {
         klienci = new PamieciowoRepozytorium<>();
         sprzety = new PamieciowoRepozytorium<>();
-        serwis = new WypozyczalniaSerwis(klienci, sprzety, new KaraProcentowa(50), new RabatDlaStalegoKlienta(10, 5));
+        serwis = new WypozyczalniaSerwis(klienci, sprzety, new KaraProcentowa(50), new RabatDlaStalegoKlienta(10, 5), new BrakZaleglosci());
         klienci.zapisz(new Klient("K1", "Anna"));
         sprzety.zapisz(new Sprzet("S1", "Wiertarka", Pieniadze.zl("20")));
     }
@@ -105,5 +106,15 @@ class WypozyczalniaSerwisTest {
     @Test
     void nie_mozna_pobrac_listy_dla_nieistniejacego_klienta() {
         assertThatThrownBy(() -> serwis.wypozyczeniaKlienta("brak")).isInstanceOf(BladDomenowy.class);
+    }
+
+    @Test
+    void klient_z_zaleglym_zwrotem_nie_moze_wypozyczyc_przez_serwis() {
+        sprzety.zapisz(new Sprzet("S2", "Szlifierka", Pieniadze.zl("15")));
+        serwis.wypozycz("K1", "S1", START, TERMIN);
+
+        assertThatThrownBy(() -> serwis.wypozycz("K1", "S2", TERMIN.plusDays(1), TERMIN.plusDays(5)))
+                .isInstanceOf(BladDomenowy.class)
+                .hasMessageContaining("zaległ");
     }
 }

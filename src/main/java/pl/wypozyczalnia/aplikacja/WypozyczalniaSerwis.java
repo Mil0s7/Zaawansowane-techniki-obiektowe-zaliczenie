@@ -2,6 +2,7 @@ package pl.wypozyczalnia.aplikacja;
 
 import pl.wypozyczalnia.domena.BladDomenowy;
 import pl.wypozyczalnia.domena.Klient;
+import pl.wypozyczalnia.domena.KontrolaWypozyczenia;
 import pl.wypozyczalnia.domena.Pieniadze;
 import pl.wypozyczalnia.domena.PolitykaKar;
 import pl.wypozyczalnia.domena.PolitykaRabatu;
@@ -19,18 +20,22 @@ public class WypozyczalniaSerwis {
     private final Repozytorium<Sprzet> sprzety;
     private final PolitykaKar politykaKar;
     private final PolitykaRabatu politykaRabatu;
+    private final KontrolaWypozyczenia kontrole;
 
     public WypozyczalniaSerwis(Repozytorium<Klient> klienci, Repozytorium<Sprzet> sprzety,
-                               PolitykaKar politykaKar, PolitykaRabatu politykaRabatu) {
+                               PolitykaKar politykaKar, PolitykaRabatu politykaRabatu,
+                               KontrolaWypozyczenia kontrole) {
         this.klienci = klienci;
         this.sprzety = sprzety;
         this.politykaKar = politykaKar;
         this.politykaRabatu = politykaRabatu;
+        this.kontrole = kontrole;
     }
 
     public void wypozycz(String klientId, String sprzetId, LocalDate dataWypozyczenia, LocalDate terminZwrotu) {
         Klient klient = znajdzKlienta(klientId);
         Sprzet sprzet = znajdzSprzet(sprzetId);
+        kontrole.sprawdz(klient, sprzet, dataWypozyczenia);
         klient.wypozycz(sprzet, dataWypozyczenia, terminZwrotu);
     }
 

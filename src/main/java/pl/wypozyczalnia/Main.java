@@ -1,6 +1,7 @@
 package pl.wypozyczalnia;
 
 import pl.wypozyczalnia.aplikacja.WypozyczalniaSerwis;
+import pl.wypozyczalnia.domena.BrakZaleglosci;
 import pl.wypozyczalnia.domena.KaraProcentowa;
 import pl.wypozyczalnia.domena.Klient;
 import pl.wypozyczalnia.domena.Pieniadze;
@@ -31,7 +32,7 @@ public class Main {
         sprzety.zapisz(new Sprzet("S3", "Drabina", Pieniadze.zl("10")));
 
         WypozyczalniaSerwis serwis = new WypozyczalniaSerwis(
-                klienci, sprzety, new KaraProcentowa(50), new RabatDlaStalegoKlienta(10, 5));
+                klienci, sprzety, new KaraProcentowa(50), new RabatDlaStalegoKlienta(10, 5), new BrakZaleglosci());
         new Konsola(wejscie, wyjscie, serwis).uruchom();
     }
 }
